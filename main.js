@@ -1,6 +1,5 @@
 const editor = new jsdraw.Editor(document.body);
 
-// Tweak these to taste
 const GRID_SIZE = 24;              // px between lines [7]
 const GRID_COLOR = '#D7DDE5';      // subtle grid line [7]
 const SURFACE = '#F7F9FC';         // canvas bg neutral [8]
@@ -35,8 +34,34 @@ function resizeEditor() {
   root.style.backgroundPosition = '0.5px 0.5px'; // half‑pixel align at 1x [7]
 }
 
+const root = editor.getRootElement();
+root.addEventListener("mousemove", (event) => {
+  // Coordinates relative to the editor
+  const rect = root.getBoundingClientRect();
+  const x = event.clientX - rect.left;
+  const y = event.clientY - rect.top;
+
+  console.log(`Mouse X: ${x}, Y: ${y}`);
+});
+
+root.addEventListener("click", (event) => {
+  if (event.target instanceof HTMLElement) {
+    console.log("Button clicked:", event.target.innerText || event.target.tagName);
+  }
+});
+
+root.addEventListener("change", (event) => {
+  if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) {
+    console.log("Setting changed:", event.target.name || event.target.id, "→", event.target.value);
+  }
+});
+
+
+
 resizeEditor();
 window.addEventListener('resize', resizeEditor);
+
+
 
 editor.addToolbar();
 
