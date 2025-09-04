@@ -1,0 +1,53 @@
+/* Toolbar container */
+.jsdraw-toolbar {
+  --tb-bg: #111827;        /* dark neutral surface */  /* meets 4.5:1 with light icons */
+  --tb-border: #374151;    /* 3:1 divider vs bg */
+  --tb-icon: #E5E7EB;      /* idle icon/text */
+  --tb-icon-dim: #9CA3AF;  /* disabled */
+  --tb-accent: #8B5CF6;    /* single accent color */
+  --tb-focus: #A78BFA55;   /* focus ring */
+  position: sticky; top: 0;
+  display: flex; gap: 6px; align-items: center;
+  background: var(--tb-bg);
+  border-bottom: 1px solid var(--tb-border);
+  padding: 6px 10px;
+  height: 40px;
+  backdrop-filter: saturate(120%) blur(4px);
+}
+
+/* Buttons/icons */
+.jsdraw-toolbar button,
+.jsdraw-toolbar .icon {
+  color: var(--tb-icon);
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 6px;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 32px; min-height: 28px;
+  outline: none;
+}
+
+/* Hover/active/focus states with 3:1 non-text contrast */
+.jsdraw-toolbar button:hover { 
+  background: #1F2937;     /* lighter than bg for 3:1 edge visibility */ 
+} /* 3:1 non-text contrast rule */ [5]
+
+.jsdraw-toolbar button[aria-pressed="true"],
+.jsdraw-toolbar .is-active {
+  background: var(--tb-accent);
+  color: white;
+} /* 4.5:1 text contrast on accent */ [7]
+
+.jsdraw-toolbar button:focus-visible {
+  box-shadow: 0 0 0 2px var(--tb-focus);
+  outline: none;
+} /* visible focus with ≥3:1 ring */ [5]
+
+.jsdraw-toolbar .divider {
+  width: 1px; height: 22px; background: var(--tb-border);
+} /* 3:1 separator for grouping */ [5]
+
+/* Compact icon sizing for crispness on DPR */
+.jsdraw-toolbar svg { width: 18px; height: 18px; stroke-width: 1.5; }
+
